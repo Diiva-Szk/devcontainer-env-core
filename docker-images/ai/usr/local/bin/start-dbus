@@ -1,0 +1,73 @@
+#!/bin/bash
+###########################################################################
+# start-dbus
+#   ai コンテナで共有する D-Bus のセッションバスを起動する。
+#   ai-entrypoint.sh がコンテナの起動時に（start-desktop より前に）呼ぶ。止まってしまった場合は
+#   手動で再実行できる（デスクトップの日本語入力なども使い直すなら、続けて start-desktop も実行する）。
+#
+#   アドレスは Dockerfile の ENV DBUS_SESSION_BUS_ADDRESS（固定のパスの unix ソケット）で決まる。
+#   ssh（start-sshd が ~/.ssh/environment で引き継ぐ）や docker exec で入ったシェルと、
+#   デスクトップ（~/.vnc/xstartup）が同じバスを使う。
+#
+#   共有のバスを置く理由:
+#     DBUS_SESSION_BUS_ADDRESS が無いと、Go の D-Bus ライブラリ（godbus）を使うプログラムは
+#     接続のたびに dbus-launch で新しいバスを起動し、終了後もそのまま残す。
+#     gh は keyring（Secret Service）にトークンを探しに行くため、未ログインの gh を実行するたびに
+#     dbus-daemon が 1 つずつ増える（Claude Code は gh auth token を定期的に実行するため、
+#     数日で数百個・1 GB 近くまで増えた）。
+#     アドレスが決まっていれば、バスが止まっていても新しく起動せず、接続に失敗するだけになる
+#     （gh は keyring を使えなければ設定ファイルのトークンを使う）。
+###########################################################################
+set -euo pipefail
+
+address="${DBUS_SESSION_BUS_ADDRESS:-}"
+socket="${address#unix:path=}"
+state_dir="$(dirname "$socket")"
+lock_file="${state_dir}/start-dbus.lock"
+
+# 単純な unix:path=/... の形だけを受け付ける（,guid= などを付けない）。
+#   Claude Code の実行ファイルには、DBUS_SESSION_BUS_ADDRESS として unix:path=/... と
+#   unix:abstract=/... の形だけを通す検査がある。
+if [[ "$address" != unix:path=/* || "$socket" == *[,\;]* ]]; then
+  echo "start-dbus: DBUS_SESSION_BUS_ADDRESS が unix:path=/... の形ではありません: '${address}'" >&2
+  exit 1
+fi
+
+bus_is_up() {
+  dbus-send --session --dest=org.freedesktop.DBus --type=method_call --print-reply \
+    /org/freedesktop/DBus org.freedesktop.DBus.GetId >/dev/null 2>&1
+}
+
+# ソケットとロックのファイルを置くディレクトリは、本人だけが使えるようにする。
+#   umask はサブシェルに限る（start-sshd と同じく、dbus-daemon から起動されるプロセスに引き継がないため）。
+(
+  umask 077
+  mkdir -p "$state_dir"
+)
+
+# 接続の確認から起動までを排他にする（同時に実行された start-dbus は、ここで順番を待つ）。
+#   排他にしないと、両方が下の確認を通り抜けて dbus-daemon を 2 つ起動する。後の dbus-daemon は
+#   先のバスのソケットを置き換えるため、バスが 2 つに分かれる（または片方が Address already in use で失敗する）。
+exec 9>"$lock_file"
+if ! flock -w 10 9; then
+  echo "start-dbus: ほかの start-dbus が終わりません（${lock_file}）" >&2
+  exit 1
+fi
+
+# 既に動いていれば何もしない（手動で再実行した場合や、先に実行された start-dbus が起動した場合）。
+#   dbus-daemon は同じパスのソケットがあると消してから待ち受けるため、動いているバスに重ねて
+#   起動すると、前のバスには誰も新しく接続できなくなる（前のバスも動き続ける）。
+if bus_is_up; then
+  exit 0
+fi
+
+# コンテナを再起動した場合は前回のソケットのファイルが残っているが、dbus-daemon が置き換えて待ち受ける。
+# --fork は待ち受けを始めてから戻る。
+# ロックのファイル記述子（9）は dbus-daemon に引き継がない（9>&-）。引き継ぐと、常駐している間
+# ずっとロックを持ち続け、次の start-dbus がロックを取れなくなる。
+dbus-daemon --session --address="$address" --fork 9>&-
+
+if ! bus_is_up; then
+  echo "start-dbus: D-Bus のセッションバスに接続できません（${socket}）" >&2
+  exit 1
+fi
