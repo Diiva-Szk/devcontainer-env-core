@@ -275,7 +275,7 @@ mise run wt:rm feat/foo --no-delete-branch  # worktree だけを削除し、ブ�
 
 | タスク | 実行するコマンド | 認証の終え方 |
 | --- | --- | --- |
-| `mise run login:gh` | `gh auth login --hostname github.com --git-protocol https --web` | 表示されたコードを URL の画面に入力する |
+| `mise run login:gh` | `gh auth login --hostname github.com --git-protocol https --web` の後に `gh auth setup-git --hostname github.com` | 表示されたコードを URL の画面に入力する |
 | `mise run login:aws-sso` | `aws sso login --use-device-code --no-browser` | 表示されたコードを URL の画面で確認する |
 | `mise run login:aws` | `aws login --remote` | ログイン後にブラウザに表示される認可コードを端末に貼り付ける |
 | `mise run login:gcloud` | `gcloud auth login --no-launch-browser` | ログイン後にブラウザに表示される認可コードを端末に貼り付ける |
@@ -287,7 +287,8 @@ mise run login:gcloud --update-adc     # アプリケーションのデフォル
 mise run login:az --tenant <テナントID>  # テナントを指定する
 ```
 
-- `login:gh` は Enter を押してもブラウザを開きません（`GH_BROWSER` を何もしないコマンドにしています）。表示された URL を手で開いてください。git の操作でも gh の認証を使うか確認されます。ssh で操作する場合は `--git-protocol ssh` を付けます。
+- `login:gh` は Enter を押してもブラウザを開きません（`GH_BROWSER` を何もしないコマンドにしています）。表示された URL を手で開いてください。ssh で操作する場合は `--git-protocol ssh` を付けます。
+- `login:gh` は、ログインできたら `gh auth setup-git` で git の操作（https）にも gh の認証を使うよう設定します（途中の「Authenticate Git with your GitHub credentials?」で No を選んでも設定されます。`--git-protocol ssh` を付けた場合は設定しません）。gh は `~/.gitconfig` に自身の場所（mise ではバージョンを含むパス）を書き込みます。`gh auth login` だけでは、その場所が古くなっていても書き直されないため、ログインした後も clone や push で `.../gh: not found` のように失敗することがありました。同じエラーが出たら `gh auth setup-git` を実行してください。
 - `login:aws-sso` で使うプロファイルは、先に `aws configure sso --use-device-code --no-browser` で作ってください（この設定もブラウザなしで行えます）。
 - `login:aws` は AWS マネジメントコンソールの認証情報でログインします（`aws login`）。リージョンは `AWS_REGION`（`user` コンテナの既定は `ap-northeast-1`）か `--region` で決まります。
 - Microsoft Entra の条件付きアクセスでデバイスコードのフローを禁止しているテナントでは、`login:az` ではログインできません。
