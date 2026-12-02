@@ -9,15 +9,15 @@
 
 [tools]
 # ai tools
-"aqua:anthropics/claude-code" = "2.1.332"
-"aqua:github/copilot-cli" = "1.0.116"
-"aqua:github/copilot-language-server-release" = "1.574.3"
-"aqua:google-antigravity/antigravity-cli" = "1.5.18"
+"aqua:anthropics/claude-code" = "2.1.333"
+"aqua:github/copilot-cli" = "1.0.118"
+"aqua:github/copilot-language-server-release" = "1.575.0"
+"aqua:google-antigravity/antigravity-cli" = "1.5.21"
 # AI エージェント向けのルール・設定を各ツールの形式で生成する CLI
-"aqua:dyoshikawa/rulesync" = "43.16.0"
+"aqua:dyoshikawa/rulesync" = "43.18.0"
 
 # Dagu（YAML で定義したワークフロー（DAG）を実行するエンジン）
-"aqua:dagucloud/dagu" = "2.27.0"
+"aqua:dagucloud/dagu" = "2.28.1"
 
 # agent-browser（コーディングエージェント向けのブラウザ操作 CLI）
 #   npm でも配布されているが、そちらは全プラットフォームのバイナリを1パッケージに同梱するため
@@ -69,7 +69,7 @@ linux-arm64 = { asset_pattern = "d-png-cli-*-aarch64-unknown-linux-musl.tar.gz" 
 #   Dockerfile で `d-png-cli library pack` により @simple-icons/simple-icons（版はこの version）として
 #   /opt/d-png-libraries に置く。d-png-cli は mise の配置先を直接読まない。
 [tools."github:mondeja/simple-icons-drawio"]
-version = "16.38.1"
+version = "16.39.0"
 asset_pattern = "simple-icons.xml"
 
 # OpenAI Codex CLI
@@ -102,7 +102,7 @@ linux-arm64 = { asset_pattern = "codex-package-aarch64-unknown-linux-musl.tar.gz
 #   マニフェストは成果物と同じ配布元にあり、照合しても検証の強さはほとんど変わらない。
 [tools."http:kiro-cli"]
 # renovate: datasource=custom.kiro-cli depName=kiro-cli
-version = "3.7.0"
+version = "3.8.1"
 url = 'https://desktop-release.q.us-east-1.amazonaws.com/{{ version }}/kirocli-{{ arch(x64="x86_64", arm64="aarch64") }}-linux.tar.gz'
 # アーカイブは kirocli/bin/kiro-cli の構成。bin_path を指定すると先頭ディレクトリの
 # 自動除去が無効になるため、strip_components も明示する。
