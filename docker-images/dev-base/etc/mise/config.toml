@@ -169,14 +169,34 @@ run = "aws login --remote"
 
 # gcloud: ログイン後にブラウザに表示される認可コードを端末へ貼り付ける。
 #   --no-browser（gcloud の入った別のマシンで続きを実行する方式）ではなく --no-launch-browser を使う。
-#   アプリケーションのデフォルト認証情報（ADC）も更新するときは --update-adc を付ける。
+#   login:gcloud: 1 回の認証で、gcloud コマンド自身の認証情報と、クライアントライブラリなどが使う
+#     アプリケーションのデフォルト認証情報（ADC）の両方を作る（--update-adc。ADC は上書きされる）。
+#     --update-adc は ADC にクォータのプロジェクトを書かない（書く --add-quota-project-to-adc は隠しオプションなので使わない）。
+#   login:gcloud-only: gcloud コマンドの認証情報だけを作る（ADC は変えない）。
+#   login:gcloud-adc: ADC だけを作る（gcloud コマンドの認証情報は変えない）。--scopes などを指定するときに使う。
 [tasks."login:gcloud"]
-description = "[global] Google Cloud CLI にブラウザなしでログインする（認可コードを貼り付ける）"
+description = "[global] Google Cloud CLI にブラウザなしでログインし、ADC も作る（認可コードを貼り付ける）"
+dir = "{{cwd}}"
+raw = true
+raw_args = true
+quiet = true
+run = "gcloud auth login --no-launch-browser --update-adc"
+
+[tasks."login:gcloud-only"]
+description = "[global] Google Cloud CLI にブラウザなしでログインする（ADC は変えない。認可コードを貼り付ける）"
 dir = "{{cwd}}"
 raw = true
 raw_args = true
 quiet = true
 run = "gcloud auth login --no-launch-browser"
+
+[tasks."login:gcloud-adc"]
+description = "[global] Google Cloud のアプリケーションのデフォルト認証情報（ADC）をブラウザなしで作る（認可コードを貼り付ける）"
+dir = "{{cwd}}"
+raw = true
+raw_args = true
+quiet = true
+run = "gcloud auth application-default login --no-launch-browser"
 
 # az: デバイスコード方式。
 [tasks."login:az"]
