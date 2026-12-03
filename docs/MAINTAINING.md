@@ -158,10 +158,13 @@ python3 scripts/test-worktrunk-mise.py
 
 ### クラウドの CLI のログインのタスク
 
-dev-base の mise 設定には `login:gh`・`login:aws-sso`・`login:aws`・`login:gcloud`・`login:az` を定義しています（使い方は README の「クラウドの CLI へのログイン」）。コンテナでは、CLI がブラウザを起動できなかったり、ブラウザから localhost のコールバックへ戻れなかったりしてログインに失敗しやすいため、どれも localhost のコールバックを使わない方式（デバイスコード、または認可コードの貼り付け）に固定しています。`raw_args = true` で追加の引数（`--help` を含む）を各 CLI に渡します。
+dev-base の mise 設定には `login:gh`・`login:aws-sso`・`login:aws`・`login:gcloud`・`login:gcloud-only`・`login:gcloud-adc`・`login:az` を定義しています（使い方は README の「クラウドの CLI へのログイン」）。コンテナでは、CLI がブラウザを起動できなかったり、ブラウザから localhost のコールバックへ戻れなかったりしてログインに失敗しやすいため、どれも localhost のコールバックを使わない方式（デバイスコード、または認可コードの貼り付け）に固定しています。`raw_args = true` で追加の引数（`--help` を含む）を各 CLI に渡します。
 
 - gh はデバイスコード方式で、Enter を押すとブラウザを開こうとします。開けないと失敗のメッセージが出て紛らわしいため、タスクの `env` で `GH_BROWSER=true`（何もしないコマンド）にしています。
-- gcloud の `--no-browser` は、gcloud の入った別のマシンで続きのコマンドを実行する方式です。手元に gcloud が無くても使えるよう、URL を開いて認可コードを貼り付ける `--no-launch-browser` を使います。
+- gcloud の `--no-browser` は、gcloud の入った別のマシンで続きのコマンドを実行する方式です。手元に gcloud が無くても使えるよう、URL を開いて認可コードを貼り付ける `--no-launch-browser` を使います（`login:gcloud`・`login:gcloud-only`・`login:gcloud-adc` とも）。
+- `login:gcloud` には、1 回の認証で ADC も作れるよう `--update-adc` を付けています（gcloud 562.0.0 のソースと実行で確認）。ADC を変えずにログインするタスクとして、`--update-adc` を付けない `login:gcloud-only` も用意しています。
+  - 外部 ID 連携（Workforce Identity Federation）のログイン設定を使っていると、`--update-adc` はエラーになります。その場合は `login:gcloud-only` を使います。
+  - `--update-adc` は ADC のファイルを丸ごと書き直し、クォータのプロジェクトを書きません（以前に `set-quota-project` で足したものも消えます）。書くための `--add-quota-project-to-adc` は gcloud の隠しオプションです。将来の版で無くなると、タスクがエラーになるため付けていません。
 - CLI の版を上げてオプションが変わった場合は、タスクも合わせて直してください（AWS CLI の `aws login --remote` は 2.37.10 で動作を確認済み）。
 
 ### AI ツールのスキル（ai）

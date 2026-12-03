@@ -278,12 +278,13 @@ mise run wt:rm feat/foo --no-delete-branch  # worktree だけを削除し、ブ�
 | `mise run login:gh` | `gh auth login --hostname github.com --git-protocol https --web` の後に `gh auth setup-git --hostname github.com` | 表示されたコードを URL の画面に入力する |
 | `mise run login:aws-sso` | `aws sso login --use-device-code --no-browser` | 表示されたコードを URL の画面で確認する |
 | `mise run login:aws` | `aws login --remote` | ログイン後にブラウザに表示される認可コードを端末に貼り付ける |
-| `mise run login:gcloud` | `gcloud auth login --no-launch-browser` | ログイン後にブラウザに表示される認可コードを端末に貼り付ける |
+| `mise run login:gcloud` | `gcloud auth login --no-launch-browser --update-adc` | ログイン後にブラウザに表示される認可コードを端末に貼り付ける |
+| `mise run login:gcloud-only` | `gcloud auth login --no-launch-browser` | ログイン後にブラウザに表示される認可コードを端末に貼り付ける |
+| `mise run login:gcloud-adc` | `gcloud auth application-default login --no-launch-browser` | ログイン後にブラウザに表示される認可コードを端末に貼り付ける |
 | `mise run login:az` | `az login --use-device-code` | 表示されたコードを URL の画面に入力する |
 
 ```sh
 mise run login:aws-sso --profile dev   # プロファイルを指定する
-mise run login:gcloud --update-adc     # アプリケーションのデフォルト認証情報（ADC）も更新する
 mise run login:az --tenant <テナントID>  # テナントを指定する
 ```
 
@@ -291,6 +292,11 @@ mise run login:az --tenant <テナントID>  # テナントを指定する
 - `login:gh` は、ログインできたら `gh auth setup-git` で git の操作（https）にも gh の認証を使うよう設定します（途中の「Authenticate Git with your GitHub credentials?」で No を選んでも設定されます。`--git-protocol ssh` を付けた場合は設定しません）。gh は `~/.gitconfig` に自身の場所（mise ではバージョンを含むパス）を書き込みます。`gh auth login` だけでは、その場所が古くなっていても書き直されないため、ログインした後も clone や push で `.../gh: not found` のように失敗することがありました。同じエラーが出たら `gh auth setup-git` を実行してください。
 - `login:aws-sso` で使うプロファイルは、先に `aws configure sso --use-device-code --no-browser` で作ってください（この設定もブラウザなしで行えます）。
 - `login:aws` は AWS マネジメントコンソールの認証情報でログインします（`aws login`）。リージョンは `AWS_REGION`（`user` コンテナの既定は `ap-northeast-1`）か `--region` で決まります。
+- `login:gcloud` は、1 回の認証で次の両方を作ります。ADC は、前に作ったものがあっても上書きされます。ADC を変えずに `gcloud` だけにログインする場合は `login:gcloud-only` を使います。
+  - `gcloud` コマンドが使う認証情報
+  - Google Cloud のクライアントライブラリを使うプログラム（Terraform など）が使う、アプリケーションのデフォルト認証情報（ADC、`~/.config/gcloud/application_default_credentials.json`）
+- `login:gcloud` で作った ADC には、クォータのプロジェクトが書かれません。API によってはこれが無いとエラーになるので、その場合は `gcloud auth application-default set-quota-project <プロジェクト ID>` で足してください。`login:gcloud` を実行し直すと、足したクォータのプロジェクトも消えます。
+- `login:gcloud-adc` は ADC だけを作ります（`gcloud` コマンドの認証情報は変えません）。ADC だけを作り直す場合や、ADC のスコープ（`--scopes`）を指定する場合に使います。ADC には、gcloud の設定のプロジェクト（`gcloud config set project` で設定したもの）がクォータのプロジェクトとして書かれます（権限がある場合）。
 - Microsoft Entra の条件付きアクセスでデバイスコードのフローを禁止しているテナントでは、`login:az` ではログインできません。
 - ログインの状態（`~/.config/gh`・`~/.aws`・`~/.config/gcloud`・`~/.azure` など）はコンテナの中に保存されます。コンテナを作り直すと消えます。
 - `ai` コンテナでログインすると、AI エージェントがその認証情報を使えるようになります。必要なときだけにしてください。
