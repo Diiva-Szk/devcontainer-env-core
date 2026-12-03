@@ -105,6 +105,10 @@ services:
       - ai-ssh-host:/var/lib/ai-ssh/host
       # docker.sock は渡さない
     working_dir: /home/${USER_NAME:-dev}/work
+    # PID 1 を Docker の init（tini）にする。親が先に終了したプロセスは PID 1 に引き取られるが、
+    # PID 1 が sleep のままだと終了したプロセスを回収せず、ゾンビとして残り続ける
+    # （AI ツールが起動した dbus-launch などが数百個たまっていた）。
+    init: true
     command:
       - sleep
       - infinity

@@ -42,7 +42,7 @@ Feature（`devcontainer-features/` 配下）には `Dockerfile` を含めず、�
 │   │   ├── opt/agent-browser-skills/ # agent-browser のスキル本体の取得（rulesync.jsonc / rulesync.lock）
 │   │   ├── opt/drawio-webapp/    # d-png-cli に渡す draw.io の Web 資材の取得対象のパス（sparse-checkout）
 │   │   ├── opt/d-png-libraries/  # d-png-cli のライブラリの取得元を作るスクリプト（draw.io のサイドバーの図形）と、一緒に配置するライセンス表記
-│   │   ├── usr/local/bin/        # ai-entrypoint.sh / start-desktop（デスクトップの起動）/ start-sshd（ssh サーバーの起動）/ setup-git-signing（git の署名の設定）/ sync-home-defaults / google-chrome（ai 用のラッパー。dev-base のものを置き換える）
+│   │   ├── usr/local/bin/        # ai-entrypoint.sh / start-dbus（D-Bus のセッションバスの起動）/ start-desktop（デスクトップの起動）/ start-sshd（ssh サーバーの起動）/ setup-git-signing（git の署名の設定）/ sync-home-defaults / google-chrome（ai 用のラッパー。dev-base のものを置き換える）
 │   │   ├── usr/share/icons/st/   # st のアイコン
 │   │   └── home-config/          # AI エージェントとデスクトップ（KasmVNC / Openbox / idesk）、d-png-cli（ライブラリのスコープ）の設定ファイル
 │   └── user/
@@ -135,6 +135,15 @@ CLI ツールと言語ランタイム（Python / Node.js）は [mise](https://mi
 - Renovate CLI はインストールスクリプトを実行しないため、re2 のネイティブ拡張は入らず、標準の RegExp にフォールバックします。
 - KasmVNC は Renovate の更新対象外です（アーキテクチャごとの sha256 を合わせて更新する必要があるため）。更新するときは Dockerfile のコメントの手順で、`KASMVNC_VERSION` と amd64 / arm64 の sha256 を書き換えてください。
 - KasmVNC の TLS 証明書は、`ai` コンテナの起動時に `start-desktop` がコンテナごとに生成します。`ssl-cert` の証明書（snakeoil）はビルド時に作られ、公開しているビルドキャッシュを通じて全利用者で同じ秘密鍵になるため使いません。
+- `ai` コンテナの D-Bus のセッションバスは、コンテナ全体で 1 つを共有します。`start-dbus` が起動時に Dockerfile の `ENV DBUS_SESSION_BUS_ADDRESS`（`~/.local/state/ai-dbus/bus`）で起動し、ssh・`docker exec` のシェルとデスクトップ（`~/.vnc/xstartup`）が同じバスを使います。
+  - `DBUS_SESSION_BUS_ADDRESS` が無いと、Go の D-Bus ライブラリ（godbus）を使うプログラムは接続のたびに `dbus-launch` で新しいバスを起動し、終了後も残します。未ログインの gh は keyring にトークンを探しに行くため、Claude Code が定期的に実行する `gh auth token` のたびに `dbus-daemon` が増え、数日で数百個（1 GB 近く）になっていました。
+  - アドレスは `unix:path=/...` の単純な形にします。Claude Code の実行ファイルには、この形（と `unix:abstract=/...`）だけを通す検査があります。
+  - `ENV` はステージの最後で設定します。ビルド中の `RUN`（Chrome を使う処理など）の D-Bus の挙動を変えないためです。
+  - `xstartup` は共有のバスに接続できなければ、これまでどおり `dbus-launch --exit-with-session` で専用のバスを作ります。共有のバスはデスクトップを起動し直しても残るため、autostart の fcitx5 は `-r`（既存のものを置き換える）で起動します。
+  - `dbus-daemon` は同じパスのソケットがあると消して待ち受け直すため、動いているバスに重ねて起動すると前のバスに接続できなくなります。`start-dbus` は接続できれば何もしません。
+  - `start-dbus` は、接続の確認から起動までを `flock`（`~/.local/state/ai-dbus/start-dbus.lock`）で排他にしています。排他にしないと、同時に実行された `start-dbus` が両方とも確認を通り抜け、`dbus-daemon` が複数残ってバスが分かれます。ロックのファイル記述子は `dbus-daemon` に引き継ぎません（`9>&-`）。引き継ぐと、常駐している間ずっとロックを持ち続け、次の `start-dbus` がロックを取れなくなるためです。
+  - AI エージェントのコマンドもデスクトップと同じバス（fcitx5 など）に接続できますが、同じユーザーで動いており、以前から `/tmp` のデスクトップ用のバスに接続でき、`DISPLAY` も渡しているため、新たに渡る権限はありません。
+- `ai` コンテナは `compose.yml` の `init: true` で PID 1 を Docker の init（tini）にしています。PID 1 が `sleep` のままだと、親が先に終了したプロセス（AI ツールが起動した `dbus-launch` など）を回収せず、ゾンビとして残り続けるためです。
 - ブラウザは Google Chrome を使います。`dev-base` で入れるため `ai` と `user` の両方にあります（`ai` はデスクトップで AI エージェントが操作するブラウザ、`user` は VS Code の拡張機能（Markdown Preview Enhanced の `chromePath`）がヘッドレスで使うブラウザ）。日本語・絵文字のフォント（`fonts-noto-cjk` / `fonts-noto-color-emoji`）も同じ層で入れます（2026年7月から Linux arm64 版も Google の apt リポジトリで提供されています。それまでは arm64 版が無かったため Debian の Chromium を使っていました）。
 - Google Chrome は版を固定しません（Debian のパッケージと同じく、層を作り直したときの stable が入ります）。Google のリポジトリは古い版の `.deb` を残さないため、版と sha256 を固定すると新しい版が出た時点でビルドできなくなります。リポジトリの署名鍵は、Google が署名用のサブ鍵をほぼ毎年追加するため、リポジトリに置かずビルド時に取得し、主鍵のフィンガープリントだけを照合します。導入後は apt のソースと鍵（postinst が書き出す `/usr/share/keyrings/google-chrome.gpg` を含む）を消し、postinst が独自のソースを追加しないよう `/etc/default/google-chrome` に `repo_add_once="false"` を書きます。
 - Chrome には Debian の Chromium（`/etc/chromium.d/`）のような起動オプションの設定ファイルが無いため、ラッパー `/usr/local/bin/google-chrome` で付けます。`dev-base` では共通のラッパー（`docker-images/dev-base/usr/local/bin/google-chrome`。サンドボックスの無効化など）を置き、`ai` ステージで、リモートデバッグ用ポート・専用プロファイルも付ける `ai` 用のラッパー（`docker-images/ai/usr/local/bin/google-chrome`）に置き換えます。共通の起動オプションを変えるときは両方を合わせてください。`/usr/bin/google-chrome-stable` は `dpkg-divert` で退避してラッパーを指すようにしているため、`google-chrome` / `x-www-browser` の alternatives やデスクトップファイル（`xdg-open`）から起動しても同じ設定になります。

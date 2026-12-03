@@ -1,6 +1,8 @@
 # Openbox の起動後に実行する（~/.vnc/xstartup → openbox-session → この autostart）。
 xsetroot -cursor_name left_ptr &
 # 日本語入力（Ctrl+Space で切り替える）
-fcitx5 -d &
+#   -r: 既に動いている fcitx5 を置き換える。共有の D-Bus（start-dbus）はデスクトップを起動し直しても
+#       残るため、前のデスクトップの fcitx5 がバスに残っていた場合に、新しい fcitx5 が起動しないことを防ぐ。
+fcitx5 -d -r &
 # デスクトップのアイコン（~/.idesktop/*.lnk）
 idesk &

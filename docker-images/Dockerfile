@@ -372,13 +372,13 @@ RUN tmp_dir="$(mktemp -d)" && \
     chmod -R u=rwX,go=rX /opt/drawio-webapp && \
     rm -rf "${tmp_dir}" /tmp/drawio-webapp.sparse-checkout
 
-# デスクトップと ssh サーバーの起動スクリプト、git の署名の設定スクリプトと、ai 用の google-chrome（ラッパー）。
+# D-Bus のセッションバス・デスクトップ・ssh サーバーの起動スクリプト、git の署名の設定スクリプトと、ai 用の google-chrome（ラッパー）。
 #   google-chrome は dev-base で置いた共通のラッパーを、リモートデバッグ等を付ける ai 用のものに置き換える。
 COPY --chown=root:root ai/usr/share/icons/st /usr/share/icons/st
 COPY --chown=root:root ai/usr/local/bin /usr/local/bin
 
 RUN chmod -R u=rwX,go=rX /usr/share/icons/st && \
-    chmod 0755 /usr/local/bin/start-desktop /usr/local/bin/start-sshd /usr/local/bin/ai-entrypoint.sh \
+    chmod 0755 /usr/local/bin/start-dbus /usr/local/bin/start-desktop /usr/local/bin/start-sshd /usr/local/bin/ai-entrypoint.sh \
                /usr/local/bin/sync-home-defaults /usr/local/bin/setup-git-signing /usr/local/bin/google-chrome
 
 # ssh（user コンテナの ai コマンド）や docker exec で入ったシェルから起動した GUI アプリもデスクトップに表示する
@@ -652,6 +652,14 @@ USER ${USER_NAME}
 # 明示すると ~/.claude/.claude.json になり、volume に含まれる。
 # 値は既定の場所と同じ ~/.claude を指しているため、設定やスキルの読み込み先は変わらない。
 ENV CLAUDE_CONFIG_DIR="/home/${USER_NAME}/.claude"
+
+# コンテナで共有する D-Bus のセッションバスのアドレス（起動時に start-dbus がこのアドレスで起動する）。
+#   未設定だと、Go の D-Bus ライブラリを使うプログラム（keyring にトークンを探しに行く gh など）が、
+#   実行のたびに dbus-launch で新しいバスを起動して残し、dbus-daemon が増え続ける。
+#   ssh（~/.ssh/environment）・docker exec のシェルとデスクトップ（~/.vnc/xstartup）が同じバスを使う。
+#   ビルド中の RUN（Chrome を使う処理など）の D-Bus の挙動を変えないよう、ステージの最後で設定する。
+#   値は unix:path=/... の単純な形にする（理由は start-dbus を参照）。
+ENV DBUS_SESSION_BUS_ADDRESS="unix:path=/home/${USER_NAME}/.local/state/ai-dbus/bus"
 
 CMD ["sleep", "infinity"]
 
