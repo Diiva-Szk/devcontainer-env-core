@@ -138,7 +138,13 @@ run = "wt remove --foreground"
 # raw_args: --help なども各 CLI へ渡す。
 #
 # gh: デバイスコード方式（--web）。Enter で開くブラウザ（GH_BROWSER）は何もしないコマンドにし、
-#     表示された URL を手で開く。git の操作も https で gh の認証を使えるようにする（確認が出る）。
+#     表示された URL を手で開く。git の操作も https で gh の認証を使えるようにする。
+#     ログインできたら gh auth setup-git で、git の credential helper を今の gh のパスで書き直す。
+#     gh は helper に自身の絶対パス（mise ではバージョンを含む）を書くが、gh auth login は
+#     gh の helper が既にあると、そのパスが存在しなくなっていても書き換えないため
+#     （gh を更新した後や、別の環境の ~/.gitconfig を持ち込んだ場合などに clone できなくなる）。
+#     --git-protocol ssh を付けた場合と、--help などでログインしなかった場合は書き直さない。
+#     mise は追加の引数を run の末尾に足すため、関数で受けて gh auth login に渡す。
 [tasks."login:gh"]
 description = "[global] GitHub CLI にブラウザなしでログインする（デバイスコード）"
 dir = "{{cwd}}"
@@ -146,7 +152,14 @@ raw = true
 raw_args = true
 quiet = true
 env = { GH_BROWSER = "true" }
-run = "gh auth login --hostname github.com --git-protocol https --web"
+run = '''
+login_gh() {
+  gh auth login --hostname github.com --git-protocol https --web "$@" || return
+  gh auth token --hostname github.com >/dev/null 2>&1 || return 0
+  [ "$(gh config get git_protocol --host github.com)" = https ] || return 0
+  gh auth setup-git --hostname github.com
+}
+login_gh'''
 
 # aws（IAM Identity Center）: デバイスコード方式。プロファイルは事前に
 # `aws configure sso --use-device-code --no-browser` で作っておく（この設定でもブラウザは不要）。
