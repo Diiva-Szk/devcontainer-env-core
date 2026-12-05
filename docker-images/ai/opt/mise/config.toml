@@ -9,12 +9,12 @@
 
 [tools]
 # ai tools
-"aqua:anthropics/claude-code" = "2.1.333"
-"aqua:github/copilot-cli" = "1.0.118"
-"aqua:github/copilot-language-server-release" = "1.575.0"
-"aqua:google-antigravity/antigravity-cli" = "1.5.21"
+"aqua:anthropics/claude-code" = "2.1.336"
+"aqua:github/copilot-cli" = "1.0.120"
+"aqua:github/copilot-language-server-release" = "1.576.0"
+"aqua:google-antigravity/antigravity-cli" = "1.5.23"
 # AI エージェント向けのルール・設定を各ツールの形式で生成する CLI
-"aqua:dyoshikawa/rulesync" = "43.18.0"
+"aqua:dyoshikawa/rulesync" = "43.20.0"
 
 # Dagu（YAML で定義したワークフロー（DAG）を実行するエンジン）
 "aqua:dagucloud/dagu" = "2.28.1"
@@ -83,7 +83,7 @@ asset_pattern = "simple-icons.xml"
 #   asset_pattern に {{ arch() }} を使うと mise lock を実行したマシンのアーキテクチャで展開され、
 #   全プラットフォームに同じ成果物が記録されてしまうため、プラットフォームごとに指定する。
 [tools."github:openai/codex"]
-version = "0.172.0"
+version = "0.173.0"
 version_prefix = "rust-v"
 bin_path = "bin"
 
@@ -102,7 +102,7 @@ linux-arm64 = { asset_pattern = "codex-package-aarch64-unknown-linux-musl.tar.gz
 #   マニフェストは成果物と同じ配布元にあり、照合しても検証の強さはほとんど変わらない。
 [tools."http:kiro-cli"]
 # renovate: datasource=custom.kiro-cli depName=kiro-cli
-version = "3.8.1"
+version = "3.8.2"
 url = 'https://desktop-release.q.us-east-1.amazonaws.com/{{ version }}/kirocli-{{ arch(x64="x86_64", arm64="aarch64") }}-linux.tar.gz'
 # アーカイブは kirocli/bin/kiro-cli の構成。bin_path を指定すると先頭ディレクトリの
 # 自動除去が無効になるため、strip_components も明示する。
