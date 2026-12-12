@@ -9,12 +9,12 @@
 
 [tools]
 # ai tools
-"aqua:anthropics/claude-code" = "2.1.333"
-"aqua:github/copilot-cli" = "1.0.118"
-"aqua:github/copilot-language-server-release" = "1.575.0"
-"aqua:google-antigravity/antigravity-cli" = "1.5.21"
+"aqua:anthropics/claude-code" = "2.1.345"
+"aqua:github/copilot-cli" = "1.0.124"
+"aqua:github/copilot-language-server-release" = "1.580.1"
+"aqua:google-antigravity/antigravity-cli" = "1.5.29"
 # AI エージェント向けのルール・設定を各ツールの形式で生成する CLI
-"aqua:dyoshikawa/rulesync" = "43.18.0"
+"aqua:dyoshikawa/rulesync" = "43.20.1"
 
 # Dagu（YAML で定義したワークフロー（DAG）を実行するエンジン）
 "aqua:dagucloud/dagu" = "2.28.1"
@@ -31,7 +31,7 @@
 #   integrity 付きで .mise/locks/ のサイドカー（package.json / aube-lock.yaml）に書き出し、
 #   mise.lock にはその digest が記録される。サイドカーも mise.lock と一緒にコミットすること。
 #   ブラウザは Google Chrome を使う（Dockerfile の PLAYWRIGHT_MCP_EXECUTABLE_PATH）。
-"npm:@playwright/cli" = "0.1.25"
+"npm:@playwright/cli" = "0.1.26"
 
 # Context7 CLI（ライブラリの最新ドキュメントを引く CLI）
 #   npm でのみ配布されているため npm backend で入れる（サイドカーは playwright-cli と同じ扱い）。
@@ -40,7 +40,7 @@
 #   注釈付きタグ（ctx7@<版> 形式）を解決できないため。dyoshikawa/rulesync 側の既知の問題）。
 #   版を変えると、PR 上で update-find-docs-skill ワークフローが SKILL.md を同じ版のタグから
 #   作り直す（手元では scripts/update-find-docs-skill.sh）。
-"npm:ctx7" = "0.13.1"
+"npm:ctx7" = "0.13.3"
 
 # d-png-cli（.drawio.png に埋め込まれた draw.io の XML を読み書き・検証する CLI。旧 drawio-png-cli / dip）
 #   aqua レジストリに無いため github backend で取得する。静的リンクの musl 版を使う。
@@ -69,7 +69,7 @@ linux-arm64 = { asset_pattern = "d-png-cli-*-aarch64-unknown-linux-musl.tar.gz" 
 #   Dockerfile で `d-png-cli library pack` により @simple-icons/simple-icons（版はこの version）として
 #   /opt/d-png-libraries に置く。d-png-cli は mise の配置先を直接読まない。
 [tools."github:mondeja/simple-icons-drawio"]
-version = "16.39.0"
+version = "16.40.0"
 asset_pattern = "simple-icons.xml"
 
 # OpenAI Codex CLI
@@ -83,7 +83,7 @@ asset_pattern = "simple-icons.xml"
 #   asset_pattern に {{ arch() }} を使うと mise lock を実行したマシンのアーキテクチャで展開され、
 #   全プラットフォームに同じ成果物が記録されてしまうため、プラットフォームごとに指定する。
 [tools."github:openai/codex"]
-version = "0.172.0"
+version = "0.177.1"
 version_prefix = "rust-v"
 bin_path = "bin"
 
@@ -102,7 +102,7 @@ linux-arm64 = { asset_pattern = "codex-package-aarch64-unknown-linux-musl.tar.gz
 #   マニフェストは成果物と同じ配布元にあり、照合しても検証の強さはほとんど変わらない。
 [tools."http:kiro-cli"]
 # renovate: datasource=custom.kiro-cli depName=kiro-cli
-version = "3.8.1"
+version = "3.10.2"
 url = 'https://desktop-release.q.us-east-1.amazonaws.com/{{ version }}/kirocli-{{ arch(x64="x86_64", arm64="aarch64") }}-linux.tar.gz'
 # アーカイブは kirocli/bin/kiro-cli の構成。bin_path を指定すると先頭ディレクトリの
 # 自動除去が無効になるため、strip_components も明示する。
