@@ -37,20 +37,20 @@ url = "https://github.com/dagucloud/dagu/releases/download/v2.28.1/dagu_2.28.1_l
 url_api = "https://api.github.com/repos/dagucloud/dagu/releases/assets/812729870"
 
 [[tools."aqua:dyoshikawa/rulesync"]]
-version = "43.18.0"
+version = "46.0.0"
 backend = "aqua:dyoshikawa/rulesync"
-specifiers = ["43.18.0"]
+specifiers = ["46.0.0"]
 
 [tools."aqua:dyoshikawa/rulesync"."platforms.linux-arm64"]
-checksum = "sha256:6b45ed30e6a1b004eaab03f786516aa3c4e393fbda7054f76e4c3f816e9dd050"
-url = "https://github.com/dyoshikawa/rulesync/releases/download/v43.18.0/rulesync-linux-arm64"
-url_api = "https://api.github.com/repos/dyoshikawa/rulesync/releases/assets/813129795"
+checksum = "sha256:a9d9772d0a670e4b346afd36f5bc8caa3409f3a0fa5b95eb5c732f0229e493f7"
+url = "https://github.com/dyoshikawa/rulesync/releases/download/v46.0.0/rulesync-linux-arm64"
+url_api = "https://api.github.com/repos/dyoshikawa/rulesync/releases/assets/860032316"
 provenance = "github-attestations"
 
 [tools."aqua:dyoshikawa/rulesync"."platforms.linux-x64"]
-checksum = "sha256:828bbd663c9e9477763847642024b5654df5420ff4dbdbfa86d29a9d76179a62"
-url = "https://github.com/dyoshikawa/rulesync/releases/download/v43.18.0/rulesync-linux-x64"
-url_api = "https://api.github.com/repos/dyoshikawa/rulesync/releases/assets/813129796"
+checksum = "sha256:f168ab31cb111bdda6fa8c4619eb2b4af56a9b379fe1a0c36815388dbf41265f"
+url = "https://github.com/dyoshikawa/rulesync/releases/download/v46.0.0/rulesync-linux-x64"
+url_api = "https://api.github.com/repos/dyoshikawa/rulesync/releases/assets/860032315"
 provenance = "github-attestations"
 
 [[tools."aqua:github/copilot-cli"]]
