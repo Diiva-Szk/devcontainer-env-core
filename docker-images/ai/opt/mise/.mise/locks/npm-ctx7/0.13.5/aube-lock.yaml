@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       ctx7:
-        specifier: 0.13.3
-        version: 0.13.3
+        specifier: 0.13.5
+        version: 0.13.5
 
 packages:
 
@@ -199,8 +199,8 @@ packages:
     resolution: {integrity: sha512-cgnQ88TRrWcC7pVq46RzJVRMktu3W2RcbnoidnfBsl1bmDCBwJS/udcIZpKoCrbAYYaCqsz1yZCVIgbIaU3ddQ==}
     engines: {node: '>=22.12.0'}
 
-  ctx7@0.13.3:
-    resolution: {integrity: sha512-tWyLwcV8nNtcKfUJYArdpyAhDhLqn045Nqnj38FMHWNh93M+lNTb2pq+MLHqXhgnRn1X+pBcXdr0kZxaNMngfw==}
+  ctx7@0.13.5:
+    resolution: {integrity: sha512-4o3QJxSmsN5V0WD/a22yCYBEjBOMUI1li7VWC2uVn/3tTrQA/1wNxE9Ie9FpuizkwC80keknTQDZaxtprC7eyQ==}
     engines: {node: '>=22.13.0'}
     hasBin: true
 
@@ -493,7 +493,7 @@ snapshots:
 
   commander@15.1.0: {}
 
-  ctx7@0.13.3:
+  ctx7@0.13.5:
     dependencies:
       '@inquirer/prompts': 8.8.2
       boxen: 9.0.0
