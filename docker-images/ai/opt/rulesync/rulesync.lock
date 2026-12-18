@@ -2,9 +2,9 @@
   "lockfileVersion": 1,
   "sources": {
     "vercel-labs/agent-browser": {
-      "requestedRef": "v0.45.0",
-      "resolvedRef": "f0a98351ec920bd826b22c98dacf8414f04b9832",
-      "resolvedAt": "2026-11-28T01:53:43.100Z",
+      "requestedRef": "v0.45.1",
+      "resolvedRef": "d0f06133e8e30f699c6ac7d435e4dd04c899beea",
+      "resolvedAt": "2026-12-18T22:44:49.924Z",
       "skills": {
         "agent-browser": {
           "integrity": "sha256-bb10760ef4a133f773d663dcf6085af2e4b45846822e8f1794daefe01efa1821"

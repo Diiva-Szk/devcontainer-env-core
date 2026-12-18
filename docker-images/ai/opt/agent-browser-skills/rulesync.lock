@@ -2,36 +2,39 @@
   "lockfileVersion": 1,
   "sources": {
     "vercel-labs/agent-browser": {
-      "requestedRef": "v0.45.0",
-      "resolvedRef": "f0a98351ec920bd826b22c98dacf8414f04b9832",
-      "resolvedAt": "2026-11-28T01:53:41.226Z",
+      "requestedRef": "v0.45.1",
+      "resolvedRef": "d0f06133e8e30f699c6ac7d435e4dd04c899beea",
+      "resolvedAt": "2026-12-18T22:44:49.126Z",
       "skills": {
-        "webmcp-gen": {
-          "integrity": "sha256-44bcde272e3afbea5bcee923565e7b5adb4f5b467a36e0ab7d80aae38f8c23ec"
-        },
-        "modern-web-guidance": {
-          "integrity": "sha256-bc272cbce36fa39c4c4b53084c56689ee23c2d002bc6a522678326f2d885cb88"
+        "agentcore": {
+          "integrity": "sha256-194f6567ad83e506be6a6f29861aec0da3829ecbfdf118c25d5045aa65090108"
         },
         "dogfood": {
           "integrity": "sha256-ea1252839e4f6bf2d4fdf94d621fc5e2a57fa3ec5407c80e9fc8344ece5a7741"
         },
-        "vercel": {
-          "integrity": "sha256-d2854a294573eb8a8d87a50c482a9616342a72dab17a608767f1f21c8f7fca2d"
-        },
         "vercel-sandbox": {
           "integrity": "sha256-72bf988d77ad98f4c95f150f6eb0ecc5af49c5a3551222d0ea31945f8fc7c47f"
         },
-        "derive-client": {
-          "integrity": "sha256-bb3661124f864495d8619232b2d02b623114289f9624fa194c0557a76c86283e"
+        "vercel": {
+          "integrity": "sha256-d2854a294573eb8a8d87a50c482a9616342a72dab17a608767f1f21c8f7fca2d"
         },
-        "agentcore": {
-          "integrity": "sha256-194f6567ad83e506be6a6f29861aec0da3829ecbfdf118c25d5045aa65090108"
+        "derive-client": {
+          "integrity": "sha256-8d2cad64889b2ba128a0f0efd03871ca41144d0eb46f2c0251455b0355a1aa2a"
+        },
+        "webmcp-gen": {
+          "integrity": "sha256-44bcde272e3afbea5bcee923565e7b5adb4f5b467a36e0ab7d80aae38f8c23ec"
+        },
+        "poppy": {
+          "integrity": "sha256-2ec042e70f00f92e51fafd7009424369bf99d7114df98058041351feb697fabf"
+        },
+        "core": {
+          "integrity": "sha256-8ca18602ac6e36c9e904d5a5c58bc6effe840df35fdb9bf4c493ff14c2ddaffd"
+        },
+        "modern-web-guidance": {
+          "integrity": "sha256-bc272cbce36fa39c4c4b53084c56689ee23c2d002bc6a522678326f2d885cb88"
         },
         "electron": {
           "integrity": "sha256-637d08276e7d16c4a4fa1a5d661cb88830ce39679053b74d0b48a7f792667f91"
-        },
-        "core": {
-          "integrity": "sha256-dd110ee2e5add71d32a144c2d95811aec40306b2ccc6ae610098d2483c3a1e58"
         },
         "slack": {
           "integrity": "sha256-57f471158cab325680ccbdf629079f04e6098ad1191b4c907166ecad5afc5fe9"
