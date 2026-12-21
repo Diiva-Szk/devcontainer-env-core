@@ -14,7 +14,7 @@
 "aqua:github/copilot-language-server-release" = "1.580.1"
 "aqua:google-antigravity/antigravity-cli" = "1.5.30"
 # AI エージェント向けのルール・設定を各ツールの形式で生成する CLI
-"aqua:dyoshikawa/rulesync" = "43.20.1"
+"aqua:dyoshikawa/rulesync" = "52.0.0"
 
 # Dagu（YAML で定義したワークフロー（DAG）を実行するエンジン）
 "aqua:dagucloud/dagu" = "2.28.1"
