@@ -3,38 +3,38 @@
 lockfile_version = 3
 
 [[tools."aqua:anthropics/claude-code"]]
-version = "2.1.346"
+version = "2.1.353"
 backend = "aqua:anthropics/claude-code"
-specifiers = ["2.1.346"]
+specifiers = ["2.1.353"]
 
 [tools."aqua:anthropics/claude-code"."platforms.linux-arm64"]
-checksum = "sha256:e586b14e6a44af84be0b100b4409324c37e8e4064c94e9c00757725e0c850373"
+checksum = "sha256:145ebd475ba55b7b20df326f1f1c1845f2c8b3d83e0ce89cc0513894912236c4"
 checksum_source = "mise-versions"
-url = "https://github.com/anthropics/claude-code/releases/download/v2.1.346/claude-linux-arm64.tar.gz"
-url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/866310705"
+url = "https://github.com/anthropics/claude-code/releases/download/v2.1.353/claude-linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/902174760"
 
 [tools."aqua:anthropics/claude-code"."platforms.linux-x64"]
-checksum = "sha256:60f9a09285b5e4cc8dad9c9851a59ddd9d51012f6cb5b6fa0e2584fc29f1ad6e"
+checksum = "sha256:5b9c482edaf2426a923bfe0c1aa54f5742c1bbf7c910cadf230574ae3841cad4"
 checksum_source = "mise-versions"
-url = "https://github.com/anthropics/claude-code/releases/download/v2.1.346/claude-linux-x64.tar.gz"
-url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/866312469"
+url = "https://github.com/anthropics/claude-code/releases/download/v2.1.353/claude-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/902175780"
 
 [[tools."aqua:dagucloud/dagu"]]
-version = "2.28.1"
+version = "2.30.1"
 backend = "aqua:dagucloud/dagu"
-specifiers = ["2.28.1"]
+specifiers = ["2.30.1"]
 
 [tools."aqua:dagucloud/dagu"."platforms.linux-arm64"]
-checksum = "sha256:b30a8278d746eebdc897bb8a30e31e0da72ba3e55747d024f3fe40fddaa32167"
+checksum = "sha256:5d53bfab3fec0df4ac62ae75db32e79daed05b0a449e9f35f03d63e1338a9c96"
 checksum_source = "mise-versions"
-url = "https://github.com/dagucloud/dagu/releases/download/v2.28.1/dagu_2.28.1_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/dagucloud/dagu/releases/assets/812729551"
+url = "https://github.com/dagucloud/dagu/releases/download/v2.30.1/dagu_2.30.1_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/dagucloud/dagu/releases/assets/891001570"
 
 [tools."aqua:dagucloud/dagu"."platforms.linux-x64"]
-checksum = "sha256:f7139a4144a5f5c1691f1490096480fca8abc0cf8b45827ac04ab8935a7365de"
+checksum = "sha256:c50565efcde0bb29f322046315f4b8bb4fc36c6e1685f581e5fb9e307de8664e"
 checksum_source = "mise-versions"
-url = "https://github.com/dagucloud/dagu/releases/download/v2.28.1/dagu_2.28.1_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/dagucloud/dagu/releases/assets/812729870"
+url = "https://github.com/dagucloud/dagu/releases/download/v2.30.1/dagu_2.30.1_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/dagucloud/dagu/releases/assets/891001158"
 
 [[tools."aqua:dyoshikawa/rulesync"]]
 version = "52.0.0"
@@ -54,122 +54,122 @@ url_api = "https://api.github.com/repos/dyoshikawa/rulesync/releases/assets/9074
 provenance = "github-attestations"
 
 [[tools."aqua:github/copilot-cli"]]
-version = "1.0.125"
+version = "1.0.129"
 backend = "aqua:github/copilot-cli"
-specifiers = ["1.0.125"]
+specifiers = ["1.0.129"]
 
 [tools."aqua:github/copilot-cli"."platforms.linux-arm64"]
-checksum = "sha256:8d5dd92fcebe4c68a49683710bd212fc156a791efdf2087cb07c901bc2385781"
+checksum = "sha256:cf54443fc1a324fa72eb1a5a94f22f622252b54bf43af7c9d8e892f155ea6701"
 checksum_source = "mise-versions"
-url = "https://github.com/github/copilot-cli/releases/download/v1.0.125/copilot-linux-arm64.tar.gz"
-url_api = "https://api.github.com/repos/github/copilot-cli/releases/assets/866476586"
+url = "https://github.com/github/copilot-cli/releases/download/v1.0.129/copilot-linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/github/copilot-cli/releases/assets/901933677"
 
 [tools."aqua:github/copilot-cli"."platforms.linux-x64"]
-checksum = "sha256:46e3bfbc9d783da4c7013a49cd99528a3f02aa5496ba4e7bfce6397d3f2740e5"
+checksum = "sha256:b505a3226876543e5f24a20fe00916b80ece8d349a78e7ab6d37dcb368bddf87"
 checksum_source = "mise-versions"
-url = "https://github.com/github/copilot-cli/releases/download/v1.0.125/copilot-linux-x64.tar.gz"
-url_api = "https://api.github.com/repos/github/copilot-cli/releases/assets/866476983"
+url = "https://github.com/github/copilot-cli/releases/download/v1.0.129/copilot-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/github/copilot-cli/releases/assets/901934215"
 
 [[tools."aqua:github/copilot-language-server-release"]]
-version = "1.580.1"
+version = "1.582.0"
 backend = "aqua:github/copilot-language-server-release"
-specifiers = ["1.580.1"]
+specifiers = ["1.582.0"]
 
 [tools."aqua:github/copilot-language-server-release"."platforms.linux-arm64"]
-checksum = "sha256:100d33de378ed3872b90b896c6f5c809c8e26f59aebf43579f883e3db55b6a6f"
+checksum = "sha256:e1b9e2f95b5b0fa693760ee3e38268d969efd9216044683b62b4bd96ab76a6ec"
 checksum_source = "mise-versions"
-url = "https://github.com/github/copilot-language-server-release/releases/download/1.580.1/copilot-language-server-linux-arm64-1.580.1.zip"
-url_api = "https://api.github.com/repos/github/copilot-language-server-release/releases/assets/864409411"
+url = "https://github.com/github/copilot-language-server-release/releases/download/1.582.0/copilot-language-server-linux-arm64-1.582.0.zip"
+url_api = "https://api.github.com/repos/github/copilot-language-server-release/releases/assets/897855892"
 
 [tools."aqua:github/copilot-language-server-release"."platforms.linux-x64"]
-checksum = "sha256:8855a1e1492370dac4ee014c0a1b5b9ccbdb4c79d722e930a972211f72e9b878"
+checksum = "sha256:06424598e27dd48b688efd9b0637df7854c82ac3f0fd7a6d97039d5daaa797b9"
 checksum_source = "mise-versions"
-url = "https://github.com/github/copilot-language-server-release/releases/download/1.580.1/copilot-language-server-linux-x64-1.580.1.zip"
-url_api = "https://api.github.com/repos/github/copilot-language-server-release/releases/assets/864409415"
+url = "https://github.com/github/copilot-language-server-release/releases/download/1.582.0/copilot-language-server-linux-x64-1.582.0.zip"
+url_api = "https://api.github.com/repos/github/copilot-language-server-release/releases/assets/897855896"
 
 [[tools."aqua:google-antigravity/antigravity-cli"]]
-version = "1.5.30"
+version = "1.6.1"
 backend = "aqua:google-antigravity/antigravity-cli"
-specifiers = ["1.5.30"]
+specifiers = ["1.6.1"]
 
 [tools."aqua:google-antigravity/antigravity-cli"."platforms.linux-arm64"]
-checksum = "sha256:7e03cd5ba796e4ee2c961e3085a1fe6561e7bb554e5f27f4c7535171c33ed192"
+checksum = "sha256:ca5075ade756035c111c4e7a94387e28aa51d07e2eba7f3cdebd44a01ae895aa"
 checksum_source = "mise-versions"
-url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.30/agy_cli_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/869181936"
+url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.6.1/agy_cli_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/903205262"
 
 [tools."aqua:google-antigravity/antigravity-cli"."platforms.linux-x64"]
-checksum = "sha256:716f4af3c71492cb6b42a71bce39cce7f861c301f6919ba5348c295adb036060"
+checksum = "sha256:773d7e6bdcd48d5d522e09ffa100b56d3247a95d570f41ad72fe4ce4dd2f963b"
 checksum_source = "mise-versions"
-url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.30/agy_cli_linux_x64.tar.gz"
-url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/869181953"
+url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.6.1/agy_cli_linux_x64.tar.gz"
+url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/903205274"
 
 [[tools."aqua:vercel-labs/agent-browser"]]
-version = "0.45.0"
+version = "0.45.1"
 backend = "aqua:vercel-labs/agent-browser"
-specifiers = ["0.45.0"]
+specifiers = ["0.45.1"]
 
 [tools."aqua:vercel-labs/agent-browser"."platforms.linux-arm64"]
-checksum = "sha256:dcdab91ae7ce8ee3bd6a189e3e5ce41b8f713e4b07c25cb18506b984960cd224"
+checksum = "sha256:dfb777dc8730ed24ddbb9f832265307d3027c302660a04bd6c83f60fc7dc78c3"
 checksum_source = "mise-versions"
-url = "https://github.com/vercel-labs/agent-browser/releases/download/v0.45.0/agent-browser-linux-arm64"
-url_api = "https://api.github.com/repos/vercel-labs/agent-browser/releases/assets/793079825"
+url = "https://github.com/vercel-labs/agent-browser/releases/download/v0.45.1/agent-browser-linux-arm64"
+url_api = "https://api.github.com/repos/vercel-labs/agent-browser/releases/assets/882858421"
 
 [tools."aqua:vercel-labs/agent-browser"."platforms.linux-x64"]
-checksum = "sha256:2f546d64dcf5faca94b8b98effa78233ffe25de1d7b78c8392ac444e6e9858b3"
+checksum = "sha256:34c35e3092926ac095dc36a1772980463a1d10012d2a93699bc253869b013a55"
 checksum_source = "mise-versions"
-url = "https://github.com/vercel-labs/agent-browser/releases/download/v0.45.0/agent-browser-linux-musl-x64"
-url_api = "https://api.github.com/repos/vercel-labs/agent-browser/releases/assets/793079822"
+url = "https://github.com/vercel-labs/agent-browser/releases/download/v0.45.1/agent-browser-linux-musl-x64"
+url_api = "https://api.github.com/repos/vercel-labs/agent-browser/releases/assets/882858426"
 
 [[tools."github:mondeja/simple-icons-drawio"]]
-version = "16.40.0"
+version = "16.41.0"
 backend = "github:mondeja/simple-icons-drawio"
-specifiers = ["16.40.0"]
+specifiers = ["16.41.0"]
 
 [tools."github:mondeja/simple-icons-drawio".options]
 asset_pattern = "simple-icons.xml"
 
 [tools."github:mondeja/simple-icons-drawio"."platforms.linux-arm64"]
-checksum = "sha256:fb4d8907b0221a3331d1218f2d64c70610784ddce974e608af1c19d1bd8d12b3"
+checksum = "sha256:24a48baeabe9e61350347e669a282d03c2bbc5e1ea71bd56da8e0db632307b16"
 checksum_source = "mise-versions"
-url = "https://github.com/mondeja/simple-icons-drawio/releases/download/16.40.0/simple-icons.xml"
-url_api = "https://api.github.com/repos/mondeja/simple-icons-drawio/releases/assets/842313700"
+url = "https://github.com/mondeja/simple-icons-drawio/releases/download/16.41.0/simple-icons.xml"
+url_api = "https://api.github.com/repos/mondeja/simple-icons-drawio/releases/assets/877556024"
 
 [tools."github:mondeja/simple-icons-drawio"."platforms.linux-x64"]
-checksum = "sha256:fb4d8907b0221a3331d1218f2d64c70610784ddce974e608af1c19d1bd8d12b3"
+checksum = "sha256:24a48baeabe9e61350347e669a282d03c2bbc5e1ea71bd56da8e0db632307b16"
 checksum_source = "mise-versions"
-url = "https://github.com/mondeja/simple-icons-drawio/releases/download/16.40.0/simple-icons.xml"
-url_api = "https://api.github.com/repos/mondeja/simple-icons-drawio/releases/assets/842313700"
+url = "https://github.com/mondeja/simple-icons-drawio/releases/download/16.41.0/simple-icons.xml"
+url_api = "https://api.github.com/repos/mondeja/simple-icons-drawio/releases/assets/877556024"
 
 [[tools."github:openai/codex"]]
-version = "0.177.4"
+version = "0.179.0"
 backend = "github:openai/codex"
-specifiers = ["0.177.4"]
+specifiers = ["0.179.0"]
 
 [tools."github:openai/codex".options]
 asset_pattern = "codex-package-aarch64-unknown-linux-musl.tar.gz"
 version_prefix = "rust-v"
 
 [tools."github:openai/codex"."platforms.linux-arm64"]
-checksum = "sha256:708fa553af00bb0ced3695b4d461517a27274aa95bb0d4431061e71f962c0f94"
+checksum = "sha256:2e03124a73bd05e332fca1d82beccdcdc05890ec3629fba919aa4044bec7d179"
 checksum_source = "mise-versions"
-url = "https://github.com/openai/codex/releases/download/rust-v0.177.4/codex-package-aarch64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/openai/codex/releases/assets/871938368"
+url = "https://github.com/openai/codex/releases/download/rust-v0.179.0/codex-package-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/openai/codex/releases/assets/898225404"
 
 [[tools."github:openai/codex"]]
-version = "0.177.4"
+version = "0.179.0"
 backend = "github:openai/codex"
-specifiers = ["0.177.4"]
+specifiers = ["0.179.0"]
 
 [tools."github:openai/codex".options]
 asset_pattern = "codex-package-x86_64-unknown-linux-musl.tar.gz"
 version_prefix = "rust-v"
 
 [tools."github:openai/codex"."platforms.linux-x64"]
-checksum = "sha256:5723c51c71532ed4b14f842a1378b1662ec893164613f639aa61a6bdb13248e9"
+checksum = "sha256:415bdd1152999b6d54c36986fb8f0b6fcf0ed6dfd1fdeab6f3137273cf1eb3cf"
 checksum_source = "mise-versions"
-url = "https://github.com/openai/codex/releases/download/rust-v0.177.4/codex-package-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/openai/codex/releases/assets/871942982"
+url = "https://github.com/openai/codex/releases/download/rust-v0.179.0/codex-package-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/openai/codex/releases/assets/898230484"
 
 [[tools."github:szk302/d-png-cli"]]
 version = "0.2.1"
@@ -200,29 +200,29 @@ url_api = "https://api.github.com/repos/szk302/d-png-cli/releases/assets/7092014
 provenance = "github-attestations"
 
 [[tools."http:kiro-cli"]]
-version = "3.10.2"
+version = "3.13.0"
 backend = "http:kiro-cli"
-specifiers = ["3.10.2"]
+specifiers = ["3.13.0"]
 
 [tools."http:kiro-cli".options]
 strip_components = "1"
 
 [tools."http:kiro-cli"."platforms.linux-arm64"]
-checksum = "sha256:c4fbbb7e18632c3fa054afcf00da84b0be42ef1fd82fc17dc37204d36e91424e"
-url = "https://desktop-release.q.us-east-1.amazonaws.com/3.10.2/kirocli-aarch64-linux.tar.gz"
+checksum = "sha256:8884b2a6ce99021deb5572ffcb9308e20684977f50fa78dd81fb191cbdf5c738"
+url = "https://desktop-release.q.us-east-1.amazonaws.com/3.13.0/kirocli-aarch64-linux.tar.gz"
 
 [tools."http:kiro-cli"."platforms.linux-x64"]
-checksum = "sha256:af99870412f40defdf81024a55464e7a6844d22840cc206fa87edb552d5e22d0"
-url = "https://desktop-release.q.us-east-1.amazonaws.com/3.10.2/kirocli-x86_64-linux.tar.gz"
+checksum = "sha256:d7a4507e621ed295be888c23b51107d1d2f1ec8e5e1b221a59fad7c3e987ac15"
+url = "https://desktop-release.q.us-east-1.amazonaws.com/3.13.0/kirocli-x86_64-linux.tar.gz"
 
 [[tools."npm:@playwright/cli"]]
-version = "0.1.26"
-aube = { path = ".mise/locks/npm-playwright-cli/0.1.26", digest = "sha256:b5a95a5f9ae443cc72ec9da62b08a14cf6f52eb989f378dcb4bb7192b661d774" }
+version = "0.1.27"
+aube = { path = ".mise/locks/npm-playwright-cli/0.1.27", digest = "sha256:35e83a9a04d086ecc6409141dca29c1e8b0b433d24b36bc1380cebdf6e85b53f" }
 backend = "npm:@playwright/cli"
-specifiers = ["0.1.26"]
+specifiers = ["0.1.27"]
 
 [[tools."npm:ctx7"]]
-version = "0.13.3"
-aube = { path = ".mise/locks/npm-ctx7/0.13.3", digest = "sha256:ac8a7f8f2e8f486b0b66d0c529630ee4df6349282d3b4518743b44fa4ee4f784" }
+version = "0.13.6"
+aube = { path = ".mise/locks/npm-ctx7/0.13.6", digest = "sha256:8fe1b15e283fd63691926318ace1836462cc9dd58ebaa4cfb25289d16e6b3ff7" }
 backend = "npm:ctx7"
-specifiers = ["0.13.3"]
+specifiers = ["0.13.6"]
