@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       ctx7:
-        specifier: 0.13.6
-        version: 0.13.6
+        specifier: 0.13.8
+        version: 0.13.8
 
 packages:
 
@@ -199,8 +199,8 @@ packages:
     resolution: {integrity: sha512-cgnQ88TRrWcC7pVq46RzJVRMktu3W2RcbnoidnfBsl1bmDCBwJS/udcIZpKoCrbAYYaCqsz1yZCVIgbIaU3ddQ==}
     engines: {node: '>=22.12.0'}
 
-  ctx7@0.13.6:
-    resolution: {integrity: sha512-MB3I48xu3t7y3P2EMaDO5IZsLMbycmadFu9jMts94fLq8XdU71XRF7pNo63xlq3tfkJXvaRlnqPkSqBR4ptLbg==}
+  ctx7@0.13.8:
+    resolution: {integrity: sha512-3MF9uBuMYYP6lSJX1KpqjlHft+A6NUlU3pls1MeEdoyOJPBi5zLrUJaTQ5B9iaj1Ltts2oy7mHWIN2cEU7GnAQ==}
     engines: {node: '>=22.13.0'}
     hasBin: true
 
@@ -320,6 +320,10 @@ packages:
   slice-ansi@9.0.1:
     resolution: {integrity: sha512-aBY19bn/XA+hKOKX0qL7Z0UfdBsbQvc9hn993U8ALUjzxCvDcuZqLoRXjGJrUARWAlwMnsRVD9sw2AFNOYvalA==}
     engines: {node: '>=22'}
+
+  smol-toml@1.9.1:
+    resolution: {integrity: sha512-j7WyPdf0CJoutMzMoPLF/bVXHtKZIT9Rb4eGeEbWw8X2t5oirjPgpL+OpaENZrILYaXqYwnVH+qgUwVbl+pUJQ==}
+    engines: {node: '>= 18'}
 
   stdin-discarder@0.3.2:
     resolution: {integrity: sha512-eCPu1qRxPVkl5605OTWF8Wz40b4Mf45NY5LQmVPQ599knfs5QhASUm9GbJ5BDMDOXgrnh0wyEdvzmL//YMlw0A==}
@@ -493,7 +497,7 @@ snapshots:
 
   commander@15.1.0: {}
 
-  ctx7@0.13.6:
+  ctx7@0.13.8:
     dependencies:
       '@inquirer/prompts': 8.8.2
       boxen: 9.0.0
@@ -503,6 +507,7 @@ snapshots:
       open: 11.0.4
       ora: 9.4.1
       picocolors: 1.1.1
+      smol-toml: 1.9.1
       undici: 7.30.5
     transitivePeerDependencies:
       - '@types/node'
@@ -610,6 +615,8 @@ snapshots:
     dependencies:
       ansi-styles: 6.2.3
       is-fullwidth-code-point: 5.1.0
+
+  smol-toml@1.9.1: {}
 
   stdin-discarder@0.3.2: {}
 

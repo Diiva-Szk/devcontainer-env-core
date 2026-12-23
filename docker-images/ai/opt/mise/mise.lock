@@ -3,38 +3,38 @@
 lockfile_version = 3
 
 [[tools."aqua:anthropics/claude-code"]]
-version = "2.1.353"
+version = "2.1.356"
 backend = "aqua:anthropics/claude-code"
-specifiers = ["2.1.353"]
+specifiers = ["2.1.356"]
 
 [tools."aqua:anthropics/claude-code"."platforms.linux-arm64"]
-checksum = "sha256:145ebd475ba55b7b20df326f1f1c1845f2c8b3d83e0ce89cc0513894912236c4"
+checksum = "sha256:3a29746e5b704567ccfc1b3aa7e6093eb66a733f1b582a7e3f9d1cb51c4e6c35"
 checksum_source = "mise-versions"
-url = "https://github.com/anthropics/claude-code/releases/download/v2.1.353/claude-linux-arm64.tar.gz"
-url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/902174760"
+url = "https://github.com/anthropics/claude-code/releases/download/v2.1.356/claude-linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/923151870"
 
 [tools."aqua:anthropics/claude-code"."platforms.linux-x64"]
-checksum = "sha256:5b9c482edaf2426a923bfe0c1aa54f5742c1bbf7c910cadf230574ae3841cad4"
+checksum = "sha256:6d1e4ad05fb3225449e2e162413c800b1a2d2371fe01a6e24c0c468b8c80f95a"
 checksum_source = "mise-versions"
-url = "https://github.com/anthropics/claude-code/releases/download/v2.1.353/claude-linux-x64.tar.gz"
-url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/902175780"
+url = "https://github.com/anthropics/claude-code/releases/download/v2.1.356/claude-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/923158768"
 
 [[tools."aqua:dagucloud/dagu"]]
-version = "2.30.1"
+version = "2.31.1"
 backend = "aqua:dagucloud/dagu"
-specifiers = ["2.30.1"]
+specifiers = ["2.31.1"]
 
 [tools."aqua:dagucloud/dagu"."platforms.linux-arm64"]
-checksum = "sha256:5d53bfab3fec0df4ac62ae75db32e79daed05b0a449e9f35f03d63e1338a9c96"
+checksum = "sha256:27264951508cfbcddcaef39529c6c0209ad9aa3c303499f12139b6f91f15b563"
 checksum_source = "mise-versions"
-url = "https://github.com/dagucloud/dagu/releases/download/v2.30.1/dagu_2.30.1_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/dagucloud/dagu/releases/assets/891001570"
+url = "https://github.com/dagucloud/dagu/releases/download/v2.31.1/dagu_2.31.1_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/dagucloud/dagu/releases/assets/911008960"
 
 [tools."aqua:dagucloud/dagu"."platforms.linux-x64"]
-checksum = "sha256:c50565efcde0bb29f322046315f4b8bb4fc36c6e1685f581e5fb9e307de8664e"
+checksum = "sha256:883c77a59b7bf050787b440e1d42ad928cd9dc180b8e64b546c5d8fe33854cfc"
 checksum_source = "mise-versions"
-url = "https://github.com/dagucloud/dagu/releases/download/v2.30.1/dagu_2.30.1_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/dagucloud/dagu/releases/assets/891001158"
+url = "https://github.com/dagucloud/dagu/releases/download/v2.31.1/dagu_2.31.1_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/dagucloud/dagu/releases/assets/911008943"
 
 [[tools."aqua:dyoshikawa/rulesync"]]
 version = "52.0.0"
@@ -88,21 +88,21 @@ url = "https://github.com/github/copilot-language-server-release/releases/downlo
 url_api = "https://api.github.com/repos/github/copilot-language-server-release/releases/assets/897855896"
 
 [[tools."aqua:google-antigravity/antigravity-cli"]]
-version = "1.6.1"
+version = "1.6.2"
 backend = "aqua:google-antigravity/antigravity-cli"
-specifiers = ["1.6.1"]
+specifiers = ["1.6.2"]
 
 [tools."aqua:google-antigravity/antigravity-cli"."platforms.linux-arm64"]
-checksum = "sha256:ca5075ade756035c111c4e7a94387e28aa51d07e2eba7f3cdebd44a01ae895aa"
+checksum = "sha256:857296f25ea145a2f435690a67bb9b5ffabcf1d6d9841be3d03a3a0cd0b25a69"
 checksum_source = "mise-versions"
-url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.6.1/agy_cli_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/903205262"
+url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.6.2/agy_cli_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/920104802"
 
 [tools."aqua:google-antigravity/antigravity-cli"."platforms.linux-x64"]
-checksum = "sha256:773d7e6bdcd48d5d522e09ffa100b56d3247a95d570f41ad72fe4ce4dd2f963b"
+checksum = "sha256:5d27b2b25f8a142815bf412d9a0bbde5e0cba4839f04616e6032f142b190736a"
 checksum_source = "mise-versions"
-url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.6.1/agy_cli_linux_x64.tar.gz"
-url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/903205274"
+url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.6.2/agy_cli_linux_x64.tar.gz"
+url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/920104808"
 
 [[tools."aqua:vercel-labs/agent-browser"]]
 version = "0.45.1"
@@ -200,20 +200,20 @@ url_api = "https://api.github.com/repos/szk302/d-png-cli/releases/assets/7092014
 provenance = "github-attestations"
 
 [[tools."http:kiro-cli"]]
-version = "3.13.0"
+version = "3.14.0"
 backend = "http:kiro-cli"
-specifiers = ["3.13.0"]
+specifiers = ["3.14.0"]
 
 [tools."http:kiro-cli".options]
 strip_components = "1"
 
 [tools."http:kiro-cli"."platforms.linux-arm64"]
-checksum = "sha256:8884b2a6ce99021deb5572ffcb9308e20684977f50fa78dd81fb191cbdf5c738"
-url = "https://desktop-release.q.us-east-1.amazonaws.com/3.13.0/kirocli-aarch64-linux.tar.gz"
+checksum = "sha256:91f0f9c65e30308d8b59a509ddcecda9f0c3c71cfa93750bff03468b53f4d02b"
+url = "https://desktop-release.q.us-east-1.amazonaws.com/3.14.0/kirocli-aarch64-linux.tar.gz"
 
 [tools."http:kiro-cli"."platforms.linux-x64"]
-checksum = "sha256:d7a4507e621ed295be888c23b51107d1d2f1ec8e5e1b221a59fad7c3e987ac15"
-url = "https://desktop-release.q.us-east-1.amazonaws.com/3.13.0/kirocli-x86_64-linux.tar.gz"
+checksum = "sha256:bd4b2664823f832994701aca7658d58ba6fd438c35f1146b6e34f5feed424852"
+url = "https://desktop-release.q.us-east-1.amazonaws.com/3.14.0/kirocli-x86_64-linux.tar.gz"
 
 [[tools."npm:@playwright/cli"]]
 version = "0.1.27"
@@ -222,7 +222,7 @@ backend = "npm:@playwright/cli"
 specifiers = ["0.1.27"]
 
 [[tools."npm:ctx7"]]
-version = "0.13.6"
-aube = { path = ".mise/locks/npm-ctx7/0.13.6", digest = "sha256:8fe1b15e283fd63691926318ace1836462cc9dd58ebaa4cfb25289d16e6b3ff7" }
+version = "0.13.8"
+aube = { path = ".mise/locks/npm-ctx7/0.13.8", digest = "sha256:82ab762bef73ffe53100af8c7655cf3ede96549e401f43e9ec9276c58682de19" }
 backend = "npm:ctx7"
-specifiers = ["0.13.6"]
+specifiers = ["0.13.8"]
