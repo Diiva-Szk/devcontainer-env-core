@@ -15,7 +15,7 @@ ARG ARG_BASE_IMAGE_DIGEST="sha256:a72b4433de1cf7d6bae0c4cee74d0547f58601a643b337
 #   update-mise-lock / update-rulesync-lock ワークフローも、ここに書かれたイメージから
 #   同じバイナリを取り出して lock を作る。
 ###########################################################################
-FROM jdxcode/mise:2026.11.6@sha256:d4de1845114f6d73e90e15f7642885f74f3ca93074491038a2b9c43e4b897f21 AS mise
+FROM jdxcode/mise:2026.12.12@sha256:3119e488a7f5f3b7eee6d31dda8ce7f78709bdc3c84c17619ee8c9dbcc59cd3e AS mise
 
 ###########################################################################
 # base:
