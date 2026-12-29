@@ -26,15 +26,15 @@ specifiers = ["2.31.1"]
 
 [tools."aqua:dagucloud/dagu"."platforms.linux-arm64"]
 checksum = "sha256:27264951508cfbcddcaef39529c6c0209ad9aa3c303499f12139b6f91f15b563"
-checksum_source = "mise-versions"
 url = "https://github.com/dagucloud/dagu/releases/download/v2.31.1/dagu_2.31.1_linux_arm64.tar.gz"
 url_api = "https://api.github.com/repos/dagucloud/dagu/releases/assets/911008960"
+provenance = "github-attestations"
 
 [tools."aqua:dagucloud/dagu"."platforms.linux-x64"]
 checksum = "sha256:883c77a59b7bf050787b440e1d42ad928cd9dc180b8e64b546c5d8fe33854cfc"
-checksum_source = "mise-versions"
 url = "https://github.com/dagucloud/dagu/releases/download/v2.31.1/dagu_2.31.1_linux_amd64.tar.gz"
 url_api = "https://api.github.com/repos/dagucloud/dagu/releases/assets/911008943"
+provenance = "github-attestations"
 
 [[tools."aqua:dyoshikawa/rulesync"]]
 version = "52.0.0"
