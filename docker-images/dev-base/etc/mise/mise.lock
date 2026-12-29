@@ -92,13 +92,13 @@ specifiers = ["0.85.1"]
 checksum = "sha256:359e36e01b95b9ae4d52fef8ecc53d91b628a4e133a231dc636c990dd20c25fb"
 url = "https://github.com/max-sixty/worktrunk/releases/download/v0.85.1/worktrunk-aarch64-unknown-linux-musl.tar.xz"
 url_api = "https://api.github.com/repos/max-sixty/worktrunk/releases/assets/876782827"
-provenance = "cosign"
+provenance = "github-attestations"
 
 [tools."aqua:max-sixty/worktrunk"."platforms.linux-x64"]
 checksum = "sha256:abda9cc2e5f1193d3634def3c4da0bddcfe00c5c223bd79824f3b4122c9b8122"
 url = "https://github.com/max-sixty/worktrunk/releases/download/v0.85.1/worktrunk-x86_64-unknown-linux-musl.tar.xz"
 url_api = "https://api.github.com/repos/max-sixty/worktrunk/releases/assets/876782881"
-provenance = "cosign"
+provenance = "github-attestations"
 
 [[tools."aqua:mikefarah/yq"]]
 version = "4.55.1"
@@ -176,12 +176,12 @@ specifiers = ["3.2.2"]
 [tools."aqua:tfutils/tfenv"."platforms.linux-arm64"]
 checksum = "sha256:c9c8b2e2588cf026aafa9803dfdefdfc7aa258577c24ea9624fe53f764edea47"
 url = "https://github.com/tfutils/tfenv/archive/refs/tags/v3.2.2.tar.gz"
-url_api = "https://api.github.com/repos/tfutils/tfenv/tarball/v3.2.2"
+url_api = "https://api.github.com/repos/tfutils/tfenv/tarball/refs/tags/v3.2.2"
 
 [tools."aqua:tfutils/tfenv"."platforms.linux-x64"]
 checksum = "sha256:c9c8b2e2588cf026aafa9803dfdefdfc7aa258577c24ea9624fe53f764edea47"
 url = "https://github.com/tfutils/tfenv/archive/refs/tags/v3.2.2.tar.gz"
-url_api = "https://api.github.com/repos/tfutils/tfenv/tarball/v3.2.2"
+url_api = "https://api.github.com/repos/tfutils/tfenv/tarball/refs/tags/v3.2.2"
 
 [[tools."aqua:tmux/tmux-builds"]]
 version = "3.8"
