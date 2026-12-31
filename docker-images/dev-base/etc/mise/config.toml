@@ -25,29 +25,29 @@ locked_scopes = ["system", "global"]
 # tools
 "aqua:jqlang/jq" = "1.8.2"
 "aqua:mikefarah/yq" = "4.55.1"
-"aqua:cli/cli" = "2.107.0"
+"aqua:cli/cli" = "2.108.0"
 "aqua:tmux/tmux-builds" = "3.8"
-"aqua:hadolint/hadolint" = "2.16.1"
+"aqua:hadolint/hadolint" = "2.17.0"
 "aqua:secretlint/secretlint" = "13.1.0"
 "aqua:max-sixty/worktrunk" = "0.85.1"
 # languages
 #   Python は python-build-standalone のビルド済みバイナリ、Node は nodejs.org の公式バイナリが入る。
 #   どちらも mise.lock に URL とチェックサムが記録される（Python は GitHub Artifact Attestations 付き）。
 "core:python" = "3.15.3"
-"core:node" = "26.15.0"             # LTS のみ（Renovate も LTS 以外へは更新しない）
+"core:node" = "26.15.1"             # LTS のみ（Renovate も LTS 以外へは更新しない）
 # lang managers tools
-"aqua:astral-sh/uv" = "0.13.15"       # Python パッケージ管理（Python 本体は mise が入れる）
+"aqua:astral-sh/uv" = "0.14.0"       # Python パッケージ管理（Python 本体は mise が入れる）
 "aqua:tfutils/tfenv" = "3.2.2"       # Terraform
 # terraform
 "aqua:terraform-linters/tflint" = "0.66.0"
 "aqua:terraform-docs/terraform-docs" = "0.25.1"
 # cloud tools
 "aqua:twistedpair/google-cloud-sdk" = "562.0.0"
-"aqua:aws/aws-cli" = "2.44.1"
+"aqua:aws/aws-cli" = "2.44.8"
 # Wrangler（Cloudflare の CLI。Workers / Pages / R2 / D1 / KV などを操作する）
 #   npm でのみ配布されているため npm backend で入れる（サイドカーの扱いは ai の playwright-cli と同じ）。
 #   テレメトリは Dockerfile の WRANGLER_SEND_METRICS で止める。
-"npm:wrangler" = "4.173.1"
+"npm:wrangler" = "4.177.0"
 
 # 必要に応じて ai/user 共通ツールを追加
 
@@ -76,7 +76,7 @@ linux-arm64 = { asset_pattern = "lmm-*-aarch64-unknown-linux-musl.tar.gz" }
 #   版は 1.2.896.0 のような4桁で semver ではないため、Renovate では loose で比較する。
 [tools."http:session-manager-plugin"]
 # renovate: datasource=github-releases depName=aws/session-manager-plugin versioning=loose
-version = "1.2.896.0"
+version = "1.2.936.0"
 url = 'https://s3.amazonaws.com/session-manager-downloads/plugin/{{ version }}/{{ arch(x64="ubuntu_64bit", arm64="ubuntu_arm64") }}/session-manager-plugin.deb'
 bin_path = "usr/local/sessionmanagerplugin/bin"
 postinstall = 'deb="$MISE_TOOL_INSTALL_PATH/usr/local/sessionmanagerplugin/bin/session-manager-plugin.deb" && dpkg-deb -x "$deb" "$MISE_TOOL_INSTALL_PATH" && rm "$deb"'
