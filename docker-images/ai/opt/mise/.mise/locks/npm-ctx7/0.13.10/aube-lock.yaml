@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       ctx7:
-        specifier: 0.13.8
-        version: 0.13.8
+        specifier: 0.13.10
+        version: 0.13.10
 
 packages:
 
@@ -172,8 +172,8 @@ packages:
     resolution: {integrity: sha512-/Ce6KNm3vIbWdMlNna6RVIZ/ICQxnJxCicet5LBKK9ZffBkqzDw0xh9EiKSljdRtiIQ1S1z4YgcscUUGzNCWrA==}
     engines: {node: '>=22'}
 
-  chardet@2.2.0:
-    resolution: {integrity: sha512-rddelWYNPRrXq6PtNEN2S3f6t9ILzvqaN5pVgi4kqt9jHQaXIial9PznB5iSPVlQSLNaaH22ItWz3EJtQ10+OA==}
+  chardet@2.2.2:
+    resolution: {integrity: sha512-ILYW2ZVr90VO4vzm8H1/0lz3fR/gx3qzqa2lWLox/cCjbEppuNlhxay1E28O/QgB+yRmk+0UbagDRj8s3AkDLQ==}
 
   cli-boxes@4.0.1:
     resolution: {integrity: sha512-5IOn+jcCEHEraYolBPs/sT4BxYCe2nHg374OPiItB1O96KZFseS2gthU4twyYzeDcFew4DaUM/xwc5BQf08JJw==}
@@ -199,8 +199,8 @@ packages:
     resolution: {integrity: sha512-cgnQ88TRrWcC7pVq46RzJVRMktu3W2RcbnoidnfBsl1bmDCBwJS/udcIZpKoCrbAYYaCqsz1yZCVIgbIaU3ddQ==}
     engines: {node: '>=22.12.0'}
 
-  ctx7@0.13.8:
-    resolution: {integrity: sha512-3MF9uBuMYYP6lSJX1KpqjlHft+A6NUlU3pls1MeEdoyOJPBi5zLrUJaTQ5B9iaj1Ltts2oy7mHWIN2cEU7GnAQ==}
+  ctx7@0.13.10:
+    resolution: {integrity: sha512-IYunbBHdXjWbq0PrlxQZp2hlGfWcnXL6n+66FvgFf3TQlxctUfU5a+kagGdDMNWMoCzFKMUXpPwwO+S6nGeBoA==}
     engines: {node: '>=22.13.0'}
     hasBin: true
 
@@ -225,8 +225,8 @@ packages:
   fast-wrap-ansi@0.2.4:
     resolution: {integrity: sha512-JOeD2reFcbgF7Qz7OXH6wZ+BQUGGJYvMBjYl6wGJHhAe2sLahOawXXMYdoV37pGZnjp/RY5d5XFijOgO20CWMw==}
 
-  figlet@1.13.0:
-    resolution: {integrity: sha512-gtv594/YXiGqBNyxnz7OcJkFwJ8VHv8nKPQpg6lKNvkAj3tBVI5rP+sapaTQ96EsBl063MNZMGwCjB80ymcnXA==}
+  figlet@1.13.2:
+    resolution: {integrity: sha512-8ZIa2T1vkK5eyt7CfJbJmoixdhiQ0XoYplCoR0sU/vINkNdCzxTVKH7nYECzMeP9hHF7D4Qb/BFcPMbwcdx1/g==}
     engines: {node: '>= 17.0.0'}
     hasBin: true
 
@@ -405,7 +405,7 @@ snapshots:
 
   '@inquirer/external-editor@3.1.2':
     dependencies:
-      chardet: 2.2.0
+      chardet: 2.2.2
       iconv-lite: 0.7.3
 
   '@inquirer/figures@2.1.1': {}
@@ -481,7 +481,7 @@ snapshots:
 
   chalk@6.0.1: {}
 
-  chardet@2.2.0: {}
+  chardet@2.2.2: {}
 
   cli-boxes@4.0.1: {}
 
@@ -497,12 +497,12 @@ snapshots:
 
   commander@15.1.0: {}
 
-  ctx7@0.13.8:
+  ctx7@0.13.10:
     dependencies:
       '@inquirer/prompts': 8.8.2
       boxen: 9.0.0
       commander: 15.1.0
-      figlet: 1.13.0
+      figlet: 1.13.2
       jsonc-parser: 3.3.1
       open: 11.0.4
       ora: 9.4.1
@@ -531,7 +531,7 @@ snapshots:
     dependencies:
       fast-string-width: 3.0.2
 
-  figlet@1.13.0:
+  figlet@1.13.2:
     dependencies:
       commander: 14.0.3
 
